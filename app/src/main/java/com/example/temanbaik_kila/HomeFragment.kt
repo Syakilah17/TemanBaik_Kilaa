@@ -9,6 +9,7 @@ import android.text.TextWatcher
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -17,6 +18,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.card.MaterialCardView
+import com.journeyapps.barcodescanner.ScanContract
+import com.journeyapps.barcodescanner.ScanOptions
 import kotlinx.coroutines.launch
 import java.util.Locale
 
@@ -35,11 +38,32 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
     }
 
+    // Launcher Camera Scan QR Code (ZXing)
+    private val qrScannerLauncher = registerForActivityResult(ScanContract()) { result ->
+        if (result.contents != null) {
+            val hasilScan = result.contents.trim()
+            val judulProgram = if (hasilScan.contains("PROGRAM:")) {
+                hasilScan.substringAfter("PROGRAM:").substringBefore("|").trim()
+            } else {
+                hasilScan
+            }
+
+            Toast.makeText(requireContext(), "QR Terdeteksi: $judulProgram", Toast.LENGTH_SHORT).show()
+            val intent = Intent(requireContext(), FormDonasiActivity::class.java)
+            intent.putExtra("JUDUL_PROGRAM", judulProgram)
+            startActivity(intent)
+        } else {
+            Toast.makeText(requireContext(), "Scan QR dibatalkan", Toast.LENGTH_SHORT).show()
+        }
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         val btnDonasiSekarang = view.findViewById<Button>(R.id.btn_donasi_sekarang)
         val btnTambahProgram = view.findViewById<Button>(R.id.btn_tambah_program)
+        val btnScanQr = view.findViewById<ImageButton>(R.id.btn_scan_qr)
+        val btnNotifikasi = view.findViewById<ImageButton>(R.id.btn_notifikasi)
         val etSearch = view.findViewById<EditText>(R.id.et_search_donasi)
         tvNoResult = view.findViewById(R.id.tv_no_result)
         rvDonasi = view.findViewById(R.id.rv_donasi)
@@ -75,6 +99,23 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         rvDonasi.adapter = donasiAdapter
 
         loadCampaignsFromSupabase()
+
+        // Tombol Camera Scan QR Code
+        btnScanQr.setOnClickListener {
+            val options = ScanOptions().apply {
+                setDesiredBarcodeFormats(ScanOptions.QR_CODE)
+                setPrompt("Arahkan kamera ke QR Code Program Donasi")
+                setCameraId(0)
+                setBeepEnabled(true)
+                setOrientationLocked(true)
+            }
+            qrScannerLauncher.launch(options)
+        }
+
+        // Tombol Notifikasi -> Buka NotificationActivity
+        btnNotifikasi?.setOnClickListener {
+            startActivity(Intent(requireContext(), NotificationActivity::class.java))
+        }
 
         // Tombol + Tambah -> Paksa mode TAMBAH (POST baru)
         btnTambahProgram.setOnClickListener {

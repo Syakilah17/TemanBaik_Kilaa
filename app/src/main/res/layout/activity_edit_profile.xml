@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@color/krem_bg">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Edit Profil Pengguna"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@color/tinta_dark" />
+
+    <ImageView
+        android:layout_width="90dp"
+        android:layout_height="90dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="16dp"
+        android:src="@drawable/kilaaa"
+        android:scaleType="centerCrop" />
+
+    <EditText
+        android:id="@+id/etEditNama"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:background="@color/white"
+        android:padding="14dp"
+        android:hint="Nama Lengkap"
+        android:textColor="@color/tinta_dark"
+        android:textColorHint="@color/gray_text" />
+
+    <EditText
+        android:id="@+id/etEditEmail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@color/white"
+        android:padding="14dp"
+        android:hint="Email"
+        android:textColor="@color/tinta_dark"
+        android:textColorHint="@color/gray_text"
+        android:inputType="textEmailAddress" />
+
+    <EditText
+        android:id="@+id/etEditBio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@color/white"
+        android:padding="14dp"
+        android:hint="Bio Singkat"
+        android:textColor="@color/tinta_dark"
+        android:textColorHint="@color/gray_text" />
+
+    <Button
+        android:id="@+id/btnSimpanProfil"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:backgroundTint="@color/teal_primary"
+        android:text="Simpan Perubahan"
+        android:textColor="@color/white" />
+</LinearLayout>

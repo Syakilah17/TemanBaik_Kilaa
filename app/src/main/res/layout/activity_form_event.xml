@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@color/krem_bg">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Form Pendaftaran Relawan"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@color/tinta_dark" />
+
+    <EditText
+        android:id="@+id/etNamaRelawan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@color/white"
+        android:padding="14dp"
+        android:hint="Nama Lengkap"
+        android:textColor="@color/tinta_dark"
+        android:textColorHint="@color/gray_text"
+        android:inputType="textPersonName" />
+
+    <EditText
+        android:id="@+id/etNoHpRelawan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@color/white"
+        android:padding="14dp"
+        android:hint="Nomor WhatsApp Aktif"
+        android:textColor="@color/tinta_dark"
+        android:textColorHint="@color/gray_text"
+        android:inputType="phone" />
+
+    <EditText
+        android:id="@+id/etAlasanRelawan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@color/white"
+        android:padding="14dp"
+        android:hint="Divisi / Keahlian (Logistik, Medis, Dokumentasi)"
+        android:textColor="@color/tinta_dark"
+        android:textColorHint="@color/gray_text"
+        android:inputType="text" />
+
+    <Button
+        android:id="@+id/btnKirimRelawan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:backgroundTint="@color/teal_primary"
+        android:text="Kirim Pendaftaran"
+        android:textColor="@color/white" />
+</LinearLayout>

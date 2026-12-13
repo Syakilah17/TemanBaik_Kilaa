@@ -17,8 +17,27 @@ class ProfileFragment : Fragment() {
     ): View? {
         val view = inflater.inflate(R.layout.fragment_profile, container, false)
 
-        // Mengambil tombol Keluar dari layout
+        val btnEditProfil = view.findViewById<TextView>(R.id.btn_edit_profil)
+        val btnUbahSandi = view.findViewById<TextView>(R.id.btn_ubah_sandi)
+        val btnKampanyeSaya = view.findViewById<TextView>(R.id.btn_kampanye_saya)
+        val btnBantuan = view.findViewById<TextView>(R.id.btn_bantuan)
         val btnLogout = view.findViewById<TextView>(R.id.btn_logout)
+
+        btnEditProfil?.setOnClickListener {
+            startActivity(Intent(requireContext(), EditProfileActivity::class.java))
+        }
+
+        btnUbahSandi?.setOnClickListener {
+            startActivity(Intent(requireContext(), ChangePasswordActivity::class.java))
+        }
+
+        btnKampanyeSaya?.setOnClickListener {
+            startActivity(Intent(requireContext(), MyCampaignActivity::class.java))
+        }
+
+        btnBantuan?.setOnClickListener {
+            startActivity(Intent(requireContext(), HelpActivity::class.java))
+        }
 
         // Aksi saat tombol Keluar diklik
         btnLogout?.setOnClickListener {
